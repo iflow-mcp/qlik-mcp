@@ -1,9 +1,12 @@
 {
-  "name": "qlik-mcp",
+  "name": "@iflow-mcp/qlik-mcp",
   "version": "1.0.0",
   "description": "Qlik MCP Server",
   "type": "module",
   "main": "dist/index.js",
+  "bin": {
+    "qlik-mcp": "dist/index.js"
+  },
   "scripts": {
     "build": "tsc",
     "start": "tsx src/index.ts",

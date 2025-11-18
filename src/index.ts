@@ -13,22 +13,16 @@ import {
 import { auth, qix } from "@qlik/api";
 import { z } from "zod";
 
-declare const Deno: {
-  env: {
-    get(key: string): string | undefined;
-  };
-};
-
 // Load environment variables with type safety
 const env = {
-  QLIK_API_KEY: Deno.env.get("QLIK_API_KEY") ?? "",
-  QLIK_BASE_URL: Deno.env.get("QLIK_BASE_URL") ?? "",
-  QLIK_APP_ID: Deno.env.get("QLIK_APP_ID") ?? "",
-  MAX_ROWS_PER_REQUEST: Number(Deno.env.get("MAX_ROWS_PER_REQUEST") ?? "1000"),
-  MAX_TOTAL_ROWS: Number(Deno.env.get("MAX_TOTAL_ROWS") ?? "10000"),
-  REQUEST_DELAY_MS: Number(Deno.env.get("REQUEST_DELAY_MS") ?? "100"),
-  MAX_RETRIES: Number(Deno.env.get("MAX_RETRIES") ?? "3"),
-  RETRY_DELAY_MS: Number(Deno.env.get("RETRY_DELAY_MS") ?? "1000")
+  QLIK_API_KEY: process.env.QLIK_API_KEY ?? "",
+  QLIK_BASE_URL: process.env.QLIK_BASE_URL ?? "",
+  QLIK_APP_ID: process.env.QLIK_APP_ID ?? "",
+  MAX_ROWS_PER_REQUEST: Number(process.env.MAX_ROWS_PER_REQUEST ?? "1000"),
+  MAX_TOTAL_ROWS: Number(process.env.MAX_TOTAL_ROWS ?? "10000"),
+  REQUEST_DELAY_MS: Number(process.env.REQUEST_DELAY_MS ?? "100"),
+  MAX_RETRIES: Number(process.env.MAX_RETRIES ?? "3"),
+  RETRY_DELAY_MS: Number(process.env.RETRY_DELAY_MS ?? "1000")
 } as const;
 
 // Constants for data retrieval safety
